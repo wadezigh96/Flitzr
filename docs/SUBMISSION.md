@@ -6,7 +6,8 @@ English. Deadline: Tuesday, 22 December 2026, 12:00 pm Pacific Time
 (23 December 2026, 03:00 WIB).
 
 Status: draft prepared 18 November 2026. Installation link filled in
-18 November 2026 (production 2.0.0, Sharing with anyone, Jira).
+18 November 2026 (Sharing with anyone, Jira; production upgraded
+to version 3.0.0 on 25 November 2026).
 Landing page deployed to Vercel 18 November 2026
 (https://flitzr-lxug.vercel.app/). Demo
 video uploaded publicly to YouTube 20 November 2026
@@ -31,13 +32,10 @@ replaced, verified on the public page; submission still SUBMITTED, 5/5
 steps).
 
 Note (25 Nov 2026, upgrade): configurable limits, evaluation history,
-and a Jira issue panel are implemented on branch
-`feat/configurable-limits-history-panel` (tickets 01–04) and are NOT
-yet deployed. The Devpost drafts for the upgrade live in
-`.scratch/configurable-limits-history-panel/DEVPOST-DRAFTS.md` and
-must only be published after the upgrade is deployed and verified
-live (ticket 05). The sections below already describe the upgraded
-app as shipped on that branch.
+and a Jira issue panel were deployed to production as version 3.0.0
+and verified live on 25 November 2026, and the Devpost form was
+updated the same day (submission still SUBMITTED, 5/5 steps). The
+sections below describe the upgraded app as shipped.
 
 ## Title
 
@@ -60,9 +58,10 @@ front of them.
   evaluate the policy, read the limits, change the limits, and list
   recent evaluations.
 - **Best app with Atlassian MCP.** Flitzr declares a `rovo:mcp` module
-  ("Flitzr Finance Controls") exposing the three read-only tools
+  ("Flitzr Finance Controls") exposing the evaluate and read tools
   (evaluate, get-limits, list-recent) for custom agents in Rovo
-  Studio and for MCP-compatible AI clients.
+  Studio and for MCP-compatible AI clients. Evaluate also records
+  each successful evaluation in history, so it is not read-only.
 
 Note: the Devpost form allows only one bonus prize choice. Best Agents
 was selected on 20 November 2026; the MCP module is still described in
@@ -91,8 +90,9 @@ The same check is available from a Flitzr panel on Jira issues, where
 a user enters an amount and spent-today, sees the decision, and sees
 the same history.
 
-The read-only tools (evaluate, get-limits, list-recent) are exposed
-through a Rovo MCP module, so custom agents in Rovo Studio and
+The evaluate and read tools (evaluate, get-limits, list-recent) are
+exposed through a Rovo MCP module; evaluate also records each
+successful evaluation in history, so custom agents in Rovo Studio and
 MCP-compatible AI clients can use the same guardrails. Changing limits
 stays with the Rovo agent by design: set-limits is not exposed
 through MCP.
@@ -124,7 +124,7 @@ Built on Atlassian Forge and integrated with Rovo:
 https://developer.atlassian.com/console/install/0a82f923-7358-413b-b86f-0f88a9e53a47?signature=AYABeEAhf%2BkjQ%2BUOoBaJzLckiR4AAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBpIdHuyGQrMLmmRtRx4AVJgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDHrNsZ6WZ1v5l24HjAIBEIA7C9HJpD79XF6EtsoXTfp7seGUw252rGB3RCq2yKH8TKM3ETRITAsTrX375%2FLfPc819ko7YPTsGrivZKwAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgETn5MW%2B%2FEGzq%2B5JvIi9kWcAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQML%2BkVWfydNPqIILWLAgEQgDu82RjZuMGFeewjwIDrTiGp4QrzHCoGy4%2BPHaEJtmlVAeYsFqKlukqCNxBfV2%2B%2BSEbriEAE7%2BmVj7csVAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAU1n%2FDAgwnH6bkTBguWEUU0AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwQGFZpWFHCIv0VJj4CARCAO4SHvJ4pWZU1enVZg6zj1t41ITkIxgVAGDtguqsVLW%2F%2FH91ErXfplBoN6de4ZHqtPtdl%2BxQlEVHf9YqhAgAAAAAMAAAQAAAAAAAAAAAAAAAAANOkJngBqIDz8jHVQjxn3tf%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLdnqJgQMyeftCBLEYuhWZmg7IPgw7Aqyf9MDDli7IHWaHBgOEjaBevJJIvnaWY%2F2HnwUkiaKUJUl6IYB7VX%2B9zpZo%3D&product=jira
 
 Distribution status: Sharing with anyone. Product: Jira. Shared
-version: production 2.0.0, deployed 18 November 2026.
+version: production 3.0.0, deployed and verified live 25 November 2026.
 
 ## Testing instructions for judges
 
@@ -158,8 +158,10 @@ version: production 2.0.0, deployed 18 November 2026.
    exposure is disabled by default; a site or org admin enables it per
    installation under Apps > Sites > your site > Connected apps. The
    MCP endpoint is `https://mcp.atlassian.com/forge/0a82f923-7358-413b-b86f-0f88a9e53a47`.
-   The MCP tools are the read-only ones (evaluate, get-limits,
-   list-recent); set-limits is available through the Rovo agent only.
+   The MCP tools are evaluate, get-limits, and list-recent
+   (evaluate records each successful evaluation in history);
+   set-limits is deliberately excluded from MCP and is available
+   through the Rovo agent only.
 9. Note: the USD 25 and USD 100 figures are the demo defaults, not
    live balances. An installation can change them through the Rovo
    agent; until it does, the defaults apply.
@@ -198,13 +200,9 @@ module. Paste this link into the Devpost form.
 - [x] Demo video recorded, uploaded publicly to YouTube, link pasted above.
 - [x] Owner reviewed this draft and the Devpost form, then submitted (20 Nov 2026, submission ID 1313154, https://devpost.com/software/flitzr-finance-guardian-for-atlassian).
 
-## Upgrade checklist (25 Nov 2026, ticket 05 — not done)
+## Upgrade checklist (25 Nov 2026, ticket 05 — done)
 
-- [ ] `forge lint` passes on branch `feat/configurable-limits-history-panel`.
-- [ ] Upgrade deployed to development and production.
-- [ ] Rovo agent verified end to end on the demo site: configurable
-  limits (set, then evaluate uses them), history (list-recent),
-  panel (same decisions as the agent).
-- [ ] Devpost drafts in
-  `.scratch/configurable-limits-history-panel/DEVPOST-DRAFTS.md`
-  published to the Devpost form and verified on the public page.
+- [x] Upgrade deployed to production as version 3.0.0 and verified
+  live on 25 November 2026.
+- [x] Devpost form updated for the upgrade on 25 November 2026
+  (submission still SUBMITTED, 5/5 steps).

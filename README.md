@@ -9,11 +9,11 @@ It combines:
 - 🤖 **Rovo Agent** — Flitzr Finance Guardian, reviews proposed spending in Jira and Confluence
 - ⚖️ **Policy Actions** — deterministic evaluation with strict input validation, no guessing, plus actions to read and change the limits and list recent evaluations
 - 📋 **Jira Issue Panel** — run the same check from an issue and see the recent history
-- 🔌 **MCP Tools** — the read-only tools (evaluate, get-limits, list-recent) for Rovo Studio and MCP-compatible AI clients
+- 🔌 **MCP Tools** — the evaluate and read tools (evaluate, get-limits, list-recent) for Rovo Studio and MCP-compatible AI clients
 - 🛡️ **Human Control** — flags approval requirements; it never authorizes or executes payments
 - 📊 **Demo Guardrails** — configurable USD limits per installation, demo defaults USD 25 single-expense and USD 100 daily
 
-> Honest status: Flitzr is deployed to production (version 2.0.0), installed on a demo site, and verified end to end on 18 November 2026 — the Rovo agent evaluated a USD 20 expense against USD 30 already spent and returned the correct decision. The configurable limits, evaluation history, and Jira issue panel described here are implemented on the `feat/configurable-limits-history-panel` branch and are not yet deployed; deploy and live verification are ticket 05. This is a demo evaluation only, not a live finance system: no wallets, no bank accounts, no money moved.
+> Honest status: Flitzr version 3.0.0 is deployed to production and was verified live on 25 November 2026, including the configurable limits, evaluation history, and Jira issue panel described here. This is a demo evaluation only, not a live finance system: no wallets, no bank accounts, no money moved. Known limitations are stated in `docs/SECURITY.md`.
 
 ## ✨ Product Surface
 
@@ -22,7 +22,7 @@ It combines:
 | Rovo Agent | Talks through a proposed expense and confirms the amounts before evaluating |
 | Policy Actions | Validate USD amounts and return a reproducible allow, approval, or blocked decision; read and change the limits; list recent evaluations |
 | Jira Issue Panel | Runs the same check from a Jira issue and shows the recent history |
-| MCP Server | Exposes the read-only tools (evaluate, get-limits, list-recent) for custom agents and MCP-compatible clients |
+| MCP Server | Exposes the evaluate and read tools (evaluate, get-limits, list-recent); evaluate also records the evaluation in history for custom agents and MCP-compatible clients |
 | Demo Policy | Configurable limits per installation, stored in Forge storage; demo defaults USD 25 single-expense and USD 100 daily |
 | Safety Boundary | Evaluation only; no payments, no live balances, no signed transactions |
 
@@ -91,8 +91,9 @@ limits, "Set the single limit to USD 50 and the daily limit to USD
 evaluation history. On a Jira issue, open the Flitzr Finance Guardian
 panel to run the same check and see the same history.
 
-The read-only tools (evaluate, get-limits, list-recent) are also
-exposed as MCP tools ("Flitzr Finance Controls") at
+The evaluate and read tools (evaluate, get-limits, list-recent) are
+also exposed as MCP tools. Evaluate is not read-only: every
+successful evaluation writes a record to the evaluation history. ("Flitzr Finance Controls") at
 `https://mcp.atlassian.com/forge/0a82f923-7358-413b-b86f-0f88a9e53a47`.
 Set-limits is deliberately not exposed through MCP: changing limits
 stays a deliberate step through the Rovo agent. External MCP exposure
@@ -151,9 +152,9 @@ forge lint
 forge install --help
 ```
 
-The app is deployed to development and production (version 2.0.0) and
-was installed and verified on a demo site on 18 November 2026; see
-`docs/SUBMISSION.md` for the current status.
+The app is deployed to production (version 3.0.0, deployed and
+verified live on 25 November 2026); see `docs/SUBMISSION.md` for
+the current status.
 
 ## App identity
 

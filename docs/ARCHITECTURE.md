@@ -62,8 +62,9 @@ audit log.
 
 - `rovo:agent` (Flitzr Finance Guardian) with four actions: evaluate,
   get-limits, set-limits, list-recent-evaluations.
-- `rovo:mcp` (Flitzr Finance Controls) exposing the three read-only
-  tools: evaluate, get-limits, list-recent-evaluations. Set-limits
+- `rovo:mcp` (Flitzr Finance Controls) exposing evaluate, get-limits,
+  and list-recent-evaluations. Evaluate is not read-only: it records
+  each successful evaluation in history. Set-limits
   stays off MCP by design (ADR 0002), so limit changes stay a
   deliberate step through the Rovo agent.
 - `jira:issuePanel` (Flitzr Finance Guardian) built with UI Kit
