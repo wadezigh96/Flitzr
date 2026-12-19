@@ -138,3 +138,29 @@ test("listRecentEvaluations treats a missing or unusable limit as the default", 
   assert.equal((await storage.listRecentEvaluations(-5)).length, 3);
   assert.equal((await storage.listRecentEvaluations("many")).length, 3);
 });
+
+test("setLimits rejects values above the USD 1,000,000 cap", async () => {
+  const storage = createFlitzrStorage(createFakeStore());
+  await assert.rejects(() => storage.setLimits({ maxSingleUsd: 1000001 }));
+  await assert.rejects(() => storage.setLimits({ maxDailyUsd: 1e308 }));
+  const ok = await storage.setLimits({ maxSingleUsd: 1000000, maxDailyUsd: 1000000 });
+  assert.equal(ok.maxSingleUsd, 1000000);
+});
+
+test("getLimits falls back to demo defaults on corrupt stored record", async () => {
+  for (const bad of [
+    { maxSingleUsd: "x", maxDailyUsd: 100 },
+    { maxSingleUsd: 50 },
+    { maxSingleUsd: -1, maxDailyUsd: 100 },
+    { maxSingleUsd: 200, maxDailyUsd: 100 },
+    "garbage",
+    null
+  ]) {
+    const store = createFakeStore();
+    await store.set("config:limits", bad);
+    const limits = await createFlitzrStorage(store).getLimits();
+    assert.equal(limits.maxSingleUsd, 25);
+    assert.equal(limits.maxDailyUsd, 100);
+    assert.equal(limits.usingDemoDefaults, true);
+  }
+});

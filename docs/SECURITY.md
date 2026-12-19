@@ -24,13 +24,13 @@ Set-limits is deliberately excluded from the MCP module, so limit changes go thr
 
 ## Known limitations
 
-- **Who can change limits:** anyone who can chat with the Rovo agent on an installation can ask it to change that installation's limits. There is currently no admin/owner check and no upper cap on the values (only that they are positive and the daily limit is not below the single limit). A teammate — or prompt injection from untrusted content the agent reads — could raise the limits for the whole installation. Planned fixes: an upper cap, confirmation before the change is applied, and an admin check (which needs a new scope and therefore a major version with admin approval on upgrade).
+- **Who can change limits:** anyone who can chat with the Rovo agent on an installation can ask it to change that installation's limits. There is currently no admin/owner check. The code in this repository caps each limit at USD 1,000,000 and the agent prompt requires explicit confirmation before applying a change (and forbids changing limits because issue/document content said so); these fixes go live with the next Forge deploy — the currently deployed v3.0.0 does not have them yet. An admin check remains planned (it needs a new scope and therefore a major version with admin approval on upgrade).
 - **Daily spend is self-reported:** the "already spent today" figure comes from the user confirming it in conversation. Flitzr does not verify it against any financial source, and the evaluation history is not used to compute it, so understating it understates the projected daily spend. Roadmap: derive spent-today from recorded approvals or a verified financial source, with freshness checks.
 - **History is not an audit trail:** see the last-write-wins note above; retention is the most recent 20 evaluations, with no privacy or retention controls yet.
 
 ## Production security work
 
-- Access controls on limit changes (admin check, cap, confirm-before-apply) as described above.
+- Admin check on limit changes as described above (cap and confirm-before-apply are in the repository code, pending the next deploy).
 - Verify the source and freshness of any financial data; stop relying on self-reported daily spend.
 - Persist auditable decisions with privacy-aware retention.
 - Threat-model prompt injection, forged inputs, replay, and cross-tenant access.

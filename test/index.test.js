@@ -107,3 +107,11 @@ test("rejects null and array payloads", async () => {
   await assert.rejects(() => evaluateFinancePolicy(null));
   await assert.rejects(() => evaluateFinancePolicy([]));
 });
+
+test("money outputs are rounded to cents (0.1 + 0.2 = 0.3)", async () => {
+  const result = await evaluateFinancePolicy({ amountUsd: 0.1, dailySpentUsd: 0.2 });
+  assert.equal(result.projectedDailySpendUsd, 0.3);
+  assert.equal(result.amountUsd, 0.1);
+  assert.equal(result.dailySpentUsd, 0.2);
+  assert.equal(result.remainingAfterUsd, 99.7);
+});

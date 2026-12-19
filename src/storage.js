@@ -8,12 +8,22 @@ const HISTORY_CAP = 20;
 
 // The demo defaults: used until an installation sets its own limits.
 const DEMO_DEFAULTS = Object.freeze({ maxSingleUsd: 25, maxDailyUsd: 100 });
+// Hard upper cap per limit: a guardrail that can be raised without bound
+// is not a guardrail. USD 1,000,000 is far above demo/team use.
+const MAX_LIMIT_USD = 1000000;
 
 function requirePositiveNumber(value, fieldName) {
   if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) {
     throw new Error(fieldName + " must be a finite number greater than zero.");
   }
+  if (value > MAX_LIMIT_USD) {
+    throw new Error(fieldName + " must not exceed USD " + MAX_LIMIT_USD + ".");
+  }
   return value;
+}
+
+function isValidLimit(value) {
+  return typeof value === "number" && Number.isFinite(value) && value > 0 && value <= MAX_LIMIT_USD;
 }
 
 function createFlitzrStorage(store) {
@@ -23,7 +33,12 @@ function createFlitzrStorage(store) {
 
   async function getLimits() {
     const stored = await backend.get(LIMITS_KEY);
-    if (stored === undefined) {
+    // Fail closed: a corrupt/partial stored record falls back to the demo
+    // defaults instead of returning NaN-ish limits that would silently
+    // allow everything.
+    if (!stored || typeof stored !== "object" ||
+        !isValidLimit(stored.maxSingleUsd) || !isValidLimit(stored.maxDailyUsd) ||
+        stored.maxDailyUsd < stored.maxSingleUsd) {
       return { ...DEMO_DEFAULTS, usingDemoDefaults: true };
     }
     return {
@@ -93,4 +108,4 @@ function createFlitzrStorage(store) {
   return { getLimits, setLimits, recordEvaluation, listRecentEvaluations };
 }
 
-module.exports = { createFlitzrStorage, DEMO_DEFAULTS };
+module.exports = { createFlitzrStorage, DEMO_DEFAULTS, MAX_LIMIT_USD };

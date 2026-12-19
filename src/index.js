@@ -22,13 +22,14 @@ async function evaluateFinancePolicy(payload = {}, context = {}, limits = DEMO_D
   const amountUsd = requireNumber(payload.amountUsd, "amountUsd", { allowZero: false });
   const dailySpentUsd = requireNumber(payload.dailySpentUsd, "dailySpentUsd");
 
-  const projectedDailySpendUsd = dailySpentUsd + amountUsd;
+  const roundCent = (v) => Math.round(v * 100) / 100;
+  const projectedDailySpendUsd = roundCent(dailySpentUsd + amountUsd);
   if (!Number.isFinite(projectedDailySpendUsd)) {
     throw new Error("Projected daily spend is outside the supported numeric range.");
   }
 
-  const remainingBeforeUsd = Math.max(0, limits.maxDailyUsd - dailySpentUsd);
-  const remainingAfterUsd = Math.max(0, limits.maxDailyUsd - projectedDailySpendUsd);
+  const remainingBeforeUsd = roundCent(Math.max(0, limits.maxDailyUsd - dailySpentUsd));
+  const remainingAfterUsd = roundCent(Math.max(0, limits.maxDailyUsd - projectedDailySpendUsd));
   const blocked = projectedDailySpendUsd > limits.maxDailyUsd;
   const needsApproval = !blocked && amountUsd > limits.maxSingleUsd;
   const decision = blocked
@@ -47,8 +48,8 @@ async function evaluateFinancePolicy(payload = {}, context = {}, limits = DEMO_D
     transactionSigned: false,
     transactionSubmitted: false,
     currency: "USD",
-    amountUsd,
-    dailySpentUsd,
+    amountUsd: roundCent(amountUsd),
+    dailySpentUsd: roundCent(dailySpentUsd),
     projectedDailySpendUsd,
     remainingBeforeUsd,
     remainingAfterUsd,
