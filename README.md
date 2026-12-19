@@ -13,7 +13,7 @@ It combines:
 - 🛡️ **Human Control** — flags approval requirements; it never authorizes or executes payments
 - 📊 **Demo Guardrails** — configurable USD limits per installation, demo defaults USD 25 single-expense and USD 100 daily
 
-> Honest status: Flitzr version 3.0.0 is deployed to production and was verified live on 25 November 2026, including the configurable limits, evaluation history, and Jira issue panel described here. This is a demo evaluation only, not a live finance system: no wallets, no bank accounts, no money moved. Known limitations are stated in `docs/SECURITY.md`.
+> Honest status: Flitzr version 3.0.0 is deployed to production and was verified live on 25 November 2026, including the configurable limits, evaluation history, and Jira issue panel described here. A hardening deploy on 20 December 2026 (major version 3, deploy status Success) made the USD 1,000,000 limit cap, fail-closed stored-limit validation, cent rounding, and confirm-before-apply agent prompt live in production. This is a demo evaluation only, not a live finance system: no wallets, no bank accounts, no money moved. Known limitations are stated in `docs/SECURITY.md`.
 
 ## ✨ Product Surface
 

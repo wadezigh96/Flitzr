@@ -24,13 +24,13 @@ Set-limits is deliberately excluded from the MCP module, so limit changes go thr
 
 ## Known limitations
 
-- **Who can change limits:** anyone who can chat with the Rovo agent on an installation can ask it to change that installation's limits. There is currently no admin/owner check. The code in this repository caps each limit at USD 1,000,000 and the agent prompt requires explicit confirmation before applying a change (and forbids changing limits because issue/document content said so); these fixes go live with the next Forge deploy — the currently deployed v3.0.0 does not have them yet. An admin check remains planned (it needs a new scope and therefore a major version with admin approval on upgrade).
+- **Who can change limits:** anyone who can chat with the Rovo agent on an installation can ask it to change that installation's limits. There is currently no admin/owner check. Each limit is capped at USD 1,000,000 and the agent prompt requires explicit confirmation before applying a change (and forbids changing limits because issue/document content said so); these fixes are live in production since the Forge deploy on 20 December 2026 (major version 3, deploy status Success). An admin check remains planned (it needs a new scope and therefore a major version with admin approval on upgrade).
 - **Daily spend is self-reported:** the "already spent today" figure comes from the user confirming it in conversation. Flitzr does not verify it against any financial source, and the evaluation history is not used to compute it, so understating it understates the projected daily spend. Roadmap: derive spent-today from recorded approvals or a verified financial source, with freshness checks.
 - **History is not an audit trail:** see the last-write-wins note above; retention is the most recent 20 evaluations, with no privacy or retention controls yet.
 
 ## Production security work
 
-- Admin check on limit changes as described above (cap and confirm-before-apply are in the repository code, pending the next deploy).
+- Admin check on limit changes as described above (the USD 1,000,000 cap and confirm-before-apply prompt are live in production since the 20 December 2026 deploy).
 - Verify the source and freshness of any financial data; stop relying on self-reported daily spend.
 - Persist auditable decisions with privacy-aware retention.
 - Threat-model prompt injection, forged inputs, replay, and cross-tenant access.
