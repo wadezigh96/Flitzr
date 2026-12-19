@@ -124,13 +124,14 @@ The action requires an explicit proposed amount and an explicit confirmed daily-
 - `src/index.js` — deterministic policy evaluator, storage-aware action handlers, and panel resolvers.
 - `src/storage.js` — thin Forge Key-Value Store wrapper (limits + history).
 - `src/frontend/index.jsx` — Jira issue panel (UI Kit).
-- `test/` — built-in Node.js tests (38 tests: policy, storage, handlers, panel resolvers).
+- `test/` — built-in Node.js tests (41 tests: policy, storage, handlers, panel resolvers).
 - `GLOSSARY.md` — domain language for the project.
 - `docs/adr/` — architecture decision records (0001–0004).
 - `docs/ARCHITECTURE.md` — request flow and trust boundaries.
 - `docs/AUDIT-2026-11-18.md` — full audit report.
 - `docs/CODEGEIST-2026.md` — project scope and remaining work.
 - `docs/DEMO_SCRIPT.md` — demo outline.
+- `docs/DEV-TESTING.md` — step-by-step developer testing guide with measured expected results.
 - `docs/PRODUCTION_CHECKLIST.md` — validation and release checklist.
 - `docs/RESEARCH-forge-2026-11-25.md` — Forge research behind the upgrade (KVS, UI Kit, Rovo actions).
 - `docs/SECURITY.md` — security boundary and threat considerations.
@@ -138,6 +139,10 @@ The action requires an explicit proposed amount and an explicit confirmed daily-
 - `LICENSE` — MIT license.
 
 ## Local checks
+
+For the full step-by-step developer testing guide (install, deploy,
+panel/agent/MCP verification with measured expected results), see
+`docs/DEV-TESTING.md`.
 
 Requires Node.js 20 or newer.
 
