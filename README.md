@@ -157,7 +157,8 @@ The action requires an explicit proposed amount and an explicit confirmed daily-
 - `GLOSSARY.md` — domain language for the project.
 - `docs/adr/` — architecture decision records (0001–0004).
 - `docs/ARCHITECTURE.md` — request flow and trust boundaries.
-- `docs/AUDIT-2026-11-18.md` — full audit report.
+- `docs/AUDIT.md` — audit trail for 20–21 December 2026: findings, fixes, verification, and known limitations.
+- `docs/AUDIT-2026-11-18.md` — earlier audit report.
 - `docs/CODEGEIST-2026.md` — project scope and remaining work.
 - `docs/DEMO_SCRIPT.md` — demo outline.
 - `docs/DEV-TESTING.md` — step-by-step developer testing guide with measured expected results.
