@@ -5,7 +5,7 @@
 - [x] Rovo Finance Guardian declared
 - [x] Deterministic evaluation action implemented
 - [x] Rovo MCP declaration included (tool discovery verified end to end 25 Nov 2026)
-- [x] Node.js unit tests included (38 tests)
+- [x] Node.js unit tests included (41 tests)
 - [x] MIT LICENSE added
 - [x] Run `npm test` in a clean environment (14 tests, all passing, 18 Nov 2026)
 - [x] Run Forge CLI lint and resolve manifest issues (`forge lint`

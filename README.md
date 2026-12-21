@@ -2,7 +2,7 @@
 
 **Understand the work. Check the spend. Keep humans in control.**
 
-Flitzr is an Atlassian Forge prototype for reviewing proposed operational spending before anyone acts. A Rovo agent talks through the expense, and a deterministic policy action checks it against the installation's spending limits — configurable per site, with transparent demo defaults. Every evaluation is recorded in a short history, and the same check is available from a panel on Jira issues.
+Flitzr is an Atlassian Forge app for reviewing proposed operational spending before anyone acts. A Rovo agent talks through the expense, and a deterministic policy action checks it against the installation's spending limits — configurable per site, with transparent demo defaults. Every evaluation is recorded in a short history, and the same check is available from a panel on Jira issues.
 
 It combines:
 
@@ -64,8 +64,8 @@ change them and every later evaluation on that site uses the new
 limits. Until an installation sets its own, the demo defaults above
 apply. New limits must be positive numbers, and the daily limit must
 not be below the single limit. The limits are demonstration values.
-They are not live balances, financial advice, or customer-configured
-policies. Every successful evaluation is recorded in a history of the
+They are not live balances or financial advice; they are the
+policy limits your installation configured. Every successful evaluation is recorded in a history of the
 most recent 20 evaluations; rejected inputs are not recorded.
 
 ## Install and try it
@@ -101,9 +101,33 @@ is disabled by default; a site or org admin enables it per
 installation under Apps > Sites > your site > Connected apps. Full
 judge instructions live in `docs/SUBMISSION.md`.
 
+## Why not just a chatbot or an approval form?
+
+| | Approval form | Generic chatbot | Flitzr |
+| --- | --- | --- | --- |
+| Where the check happens | Separate tool, after the work | Chat window, detached from the issue | Inside the Jira issue and Rovo, where the work is |
+| Who can raise the limits | Admin in another system | Whoever prompts it | A human through the Rovo agent, with explicit confirmation; MCP tools cannot change limits |
+| Decision record | Form submission | Chat transcript | Recorded evaluation history on the installation |
+| Amount handling | Typed twice | May guess missing values | Asks for confirmed values, never invents amounts |
+
+Worked example (illustrative): a team sets USD 25 single / USD 100 daily.
+A USD 20 tool purchase with USD 30 spent today flows through; a USD 30
+request asks a human first; a USD 80 request on top of USD 30 spent is
+blocked before the money is committed, with the projected USD 110 shown.
+
+## Known limitations
+
+- `dailySpentUsd` is confirmed by the user in conversation; Flitzr does not
+  yet read verified spend from a finance system. Roadmap: server-side spend
+  tracking.
+- `set-limits` has no admin-role check yet; it is capped at USD 1,000,000
+  per limit and the agent must state current and new values and get explicit
+  confirmation first. Roadmap: admin-only limit changes.
+- History keeps the most recent 20 evaluations per installation.
+
 ## Safety boundary
 
-This Forge app is an **evaluation-only prototype**. It does not connect to wallets or bank accounts, fetch verified financial balances, sign transactions, submit orders, transfer funds, or broadcast transactions. It must never claim that money moved.
+This Forge app is **evaluation-only by design**. It does not connect to wallets or bank accounts, fetch verified financial balances, sign transactions, submit orders, transfer funds, or broadcast transactions. It must never claim that money moved.
 
 The action requires an explicit proposed amount and an explicit confirmed daily-spend value. Missing, blank, malformed, negative, or non-finite values are rejected rather than guessed.
 
