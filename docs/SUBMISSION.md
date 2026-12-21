@@ -10,8 +10,8 @@ Status: draft prepared 18 November 2026. Installation link filled in
 to version 3.0.0 on 25 November 2026).
 Landing page deployed to Vercel 18 November 2026
 (https://flitzr-lxug.vercel.app/). Demo
-video uploaded publicly to YouTube 20 November 2026
-(https://youtu.be/InF-f00m1oE, 1:34, under the 5-minute limit).
+current demo video (v12) uploaded publicly to YouTube
+(https://youtu.be/SaV8NyMqtnI, under the 5-minute limit).
 Submitted to Codegeist 2026 on Devpost 20 November 2026 (submission
 ID 1313154, https://devpost.com/software/flitzr-finance-guardian-for-atlassian).
 Category: Apps for Business Teams. Bonus prize selected: Best Agents
@@ -168,10 +168,10 @@ version: production 3.0.0, deployed and verified live 25 November 2026.
 
 ## Demo video
 
-https://youtu.be/InF-f00m1oE
+https://youtu.be/SaV8NyMqtnI
 
-Uploaded publicly to YouTube 20 November 2026. Duration 1:34 (under
-the 5-minute limit). Shows the landing page, the three verified demo
+Current demo video (v12), uploaded publicly to YouTube, under the
+5-minute limit. Shows the landing page, the three verified demo
 cases (allowed, human approval required, blocked), and the MCP
 module. Paste this link into the Devpost form.
 

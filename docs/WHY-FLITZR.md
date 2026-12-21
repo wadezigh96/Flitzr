@@ -6,10 +6,13 @@ who has to approve it?** Four design choices make that concrete.
 
 ## 1. A cumulative daily budget, not a per-request gate
 
-Flitzr tracks projected daily spend and remaining budget on every
-check. Splitting one large spend into many small ones does not help:
-four USD 20 spends fit the demo day, the next ones hit the USD 100
-daily limit and are blocked. This is locked in by
+Flitzr reports projected daily spend and remaining budget on every
+check, based on the daily spend confirmed in the conversation
+(`dailySpentUsd` is caller-reported; Flitzr does not accumulate actual
+spend itself yet — see `docs/SECURITY.md`). With honest reporting,
+splitting one large spend into many small ones does not help: five
+USD 20 spends fit the USD 100 demo day, the sixth is blocked. This is
+locked in by
 `test/differentiation.test.js` ("cumulative daily budget catches split
 small spends").
 
@@ -24,7 +27,8 @@ AI clients cannot disagree, because they call the same handlers.
 
 There is deliberately **no MCP tool to change limits**. An AI agent can
 evaluate a spend and read the limits and history, but raising a limit
-requires a human talking to the Rovo agent, who must state the current
+requires a person talking to the Rovo agent (there is no admin check
+on set-limits yet — see `docs/SECURITY.md`), who must state the current
 and new values and get explicit confirmation first. Limits are capped
 at USD 1,000,000 each, and corrupted stored limits fall back safely to
 the USD 25 / USD 100 demo defaults instead of failing open.

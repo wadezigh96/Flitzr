@@ -67,8 +67,9 @@ Spend-approval gates inside Jira are a concept more than one team can
 reach independently. Flitzr's specific design choices are:
 
 1. **Cumulative daily budget** — every check reports spent, projected,
-   and remaining, so splitting a large spend into small ones does not
-   bypass the daily limit.
+   and remaining based on caller-reported daily spend, so with honest
+   reporting splitting a large spend into small ones does not bypass
+   the daily limit.
 2. **Three doors, one decision** — Jira panel, Rovo agent, and MCP
    tools call the same deterministic handlers and cannot disagree.
 3. **Agents cannot raise their own limits** — MCP exposes no

@@ -106,7 +106,7 @@ judge instructions live in `docs/SUBMISSION.md`.
 | | Approval form | Generic chatbot | Flitzr |
 | --- | --- | --- | --- |
 | Where the check happens | Separate tool, after the work | Chat window, detached from the issue | Inside the Jira issue and Rovo, where the work is |
-| Who can raise the limits | Admin in another system | Whoever prompts it | A human through the Rovo agent, with explicit confirmation; MCP tools cannot change limits |
+| Who can raise the limits | Admin in another system | Whoever prompts it | A person through the Rovo agent, with explicit confirmation (no admin check yet); MCP tools cannot change limits |
 | Decision record | Form submission | Chat transcript | Recorded evaluation history on the installation |
 | Amount handling | Typed twice | May guess missing values | Asks for confirmed values, never invents amounts |
 
