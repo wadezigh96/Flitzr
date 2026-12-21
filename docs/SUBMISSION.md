@@ -111,7 +111,7 @@ Built on Atlassian Forge and integrated with Rovo:
   `rovo:agent`, a `rovo:mcp` module, and a `jira:issuePanel` module
   (UI Kit, `@forge/react`, no bundler).
 - The actions run a deterministic policy evaluator (`src/index.js`)
-  with strict input validation and 41 automated tests
+  with strict input validation and 46 automated tests
   (`npm test`, Node.js built-in test runner).
 - Limits and history live in the Forge Key-Value Store (`@forge/kvs`,
   `src/storage.js`), scoped per installation; the manifest carries

@@ -110,6 +110,11 @@ judge instructions live in `docs/SUBMISSION.md`.
 | Decision record | Form submission | Chat transcript | Recorded evaluation history on the installation |
 | Amount handling | Typed twice | May guess missing values | Asks for confirmed values, never invents amounts |
 
+The full differentiation — cumulative daily budget that catches split
+small spends, three doors (panel, Rovo, MCP) with one decision, and no
+MCP tool to raise limits — is in [`docs/WHY-FLITZR.md`](docs/WHY-FLITZR.md),
+locked in by `test/differentiation.test.js`.
+
 Worked example (illustrative): a team sets USD 25 single / USD 100 daily.
 A USD 20 tool purchase with USD 30 spent today flows through; a USD 30
 request asks a human first; a USD 80 request on top of USD 30 spent is
@@ -148,7 +153,7 @@ The action requires an explicit proposed amount and an explicit confirmed daily-
 - `src/index.js` — deterministic policy evaluator, storage-aware action handlers, and panel resolvers.
 - `src/storage.js` — thin Forge Key-Value Store wrapper (limits + history).
 - `src/frontend/index.jsx` — Jira issue panel (UI Kit).
-- `test/` — built-in Node.js tests (41 tests: policy, storage, handlers, panel resolvers).
+- `test/` — built-in Node.js tests (46 tests: policy, storage, handlers, panel resolvers).
 - `GLOSSARY.md` — domain language for the project.
 - `docs/adr/` — architecture decision records (0001–0004).
 - `docs/ARCHITECTURE.md` — request flow and trust boundaries.

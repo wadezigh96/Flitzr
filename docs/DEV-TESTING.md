@@ -48,8 +48,8 @@ npm test
 Expected (measured 20 December 2026):
 
 ```text
-ℹ tests 41
-ℹ pass 41
+ℹ tests 46
+ℹ pass 46
 ℹ fail 0
 ```
 
@@ -234,7 +234,7 @@ call `get-limits` (expect 25 / 100 on a fresh installation), then
 
 ## 13. Finish checklist
 
-- [ ] `npm test` — 41/41 pass
+- [ ] `npm test` — 46/46 pass
 - [ ] `forge deploy list` — newest production deploy `Success`
 - [ ] Panel cases 1–3 match the table in step 8
 - [ ] Agent answers in step 9 match expected results
