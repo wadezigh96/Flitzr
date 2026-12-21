@@ -21,9 +21,9 @@
   </header>
   <main>
     <section class="wrap hero">
-      <div class="eyebrow"><span class="dot"></span> Atlassian Forge prototype</div>
+      <div class="eyebrow"><span class="dot"></span> Atlassian Forge app · Rovo agent · MCP</div>
       <h1>Spend with clarity.<br><span>Keep humans in control.</span></h1>
-      <p class="lead">Flitzr Finance Guardian helps teams review proposed operational spending, understand budget impact, and identify when a human approval is needed — before anyone takes action.</p>
+      <p class="lead">Flitzr Finance Guardian is the spend guardrail for business, finance and ops teams — and their AI agents. Check a proposed spend inside the Jira issue, before money is committed: small spend flows, big spend asks a human, over-limit spend stops.</p>
       <div class="actions">
         <a class="btn primary" href="https://github.com/wadezigh96/Flitzr">Explore the project</a>
         <a class="btn secondary" href="https://developer.atlassian.com/platform/forge/">About Atlassian Forge</a>
@@ -31,34 +31,34 @@
     </section>
     <section class="wrap section">
       <h2>What Flitzr does</h2>
-      <p class="sub">A transparent policy-checking layer for finance-related work discussed in Atlassian tools.</p>
+      <p class="sub">One guardrail, three doors: the Jira issue panel, the Rovo agent, and read-only MCP tools for external agents. Every decision is recorded on the issue.</p>
       <div class="grid">
-        <article class="card"><div class="icon">⌕</div><h3>Review proposed spend</h3><p>Evaluate a proposed amount against explicit demo guardrails instead of guessing missing financial information.</p></article>
+        <article class="card"><div class="icon">⌕</div><h3>Review proposed spend</h3><p>Evaluate a proposed amount against your installation limits. Missing or ambiguous amounts are asked for, never invented.</p></article>
         <article class="card"><div class="icon">◇</div><h3>Explain the decision</h3><p>Return a deterministic result that makes the approval threshold and daily budget impact easy to understand.</p></article>
         <article class="card"><div class="icon">⛨</div><h3>Keep people in control</h3><p>Flag cases that need human review. Flitzr does not authorize or execute payments.</p></article>
       </div>
     </section>
     <section class="wrap section">
-      <h2>Simple demo guardrails</h2>
-      <p class="sub">The current prototype uses fixed illustrative limits so its decisions are reproducible during evaluation.</p>
+      <h2>Limits you control</h2>
+      <p class="sub">Demo defaults out of the box, configurable per installation through the Rovo agent — with explicit human confirmation before any change, capped at USD 1,000,000 each.</p>
       <div class="limits">
-        <div class="limit"><div class="number">$25</div><div class="label">Maximum single expense in the demo</div></div>
-        <div class="limit"><div class="number">$100</div><div class="label">Maximum projected daily spend in the demo</div></div>
+        <div class="limit"><div class="number">$25</div><div class="label">Demo default: maximum single expense</div></div>
+        <div class="limit"><div class="number">$100</div><div class="label">Demo default: maximum projected daily spend</div></div>
       </div>
-      <div class="notice">These values are hard-coded demonstration limits — not live balances, customer-configured policies, financial advice, or a connection to a bank or wallet.</div>
+      <div class="notice">Try it: USD 20 with USD 30 spent is allowed. USD 30 with USD 20 spent needs approval. USD 80 with USD 30 spent is blocked. Limits are policy, not live balances or a bank connection.</div>
     </section>
     <section class="wrap section" id="how-it-works">
       <h2>How the evaluation works</h2>
-      <p class="sub">The prototype checks only the values supplied to it. It rejects missing or invalid amounts rather than inventing financial context.</p>
+      <p class="sub">Deterministic rules, strict validation, 41 automated tests. Agents can evaluate, read limits and read history through MCP — there is no MCP tool to change limits, so an agent cannot raise its own limits.</p>
       <div class="flow">
         <div class="step"><strong>01 · Inputs</strong><br>Proposed amount + confirmed daily spend</div><span class="arrow">→</span>
-        <div class="step"><strong>02 · Policy check</strong><br>Validate values and apply demo limits</div><span class="arrow">→</span>
-        <div class="step"><strong>03 · Decision</strong><br>Allow within demo limits, require review, or block</div>
+        <div class="step"><strong>02 · Policy check</strong><br>Validate values and apply installation limits</div><span class="arrow">→</span>
+        <div class="step"><strong>03 · Decision</strong><br>Allow, require human approval, or block — recorded</div>
       </div>
     </section>
     <section class="wrap section">
       <h2>Built with a clear safety boundary</h2>
-      <p class="sub">Flitzr is an evaluation-only prototype built for the Atlassian Forge ecosystem.</p>
+      <p class="sub">Evaluation-only by design, built on Atlassian Forge with one scope (app storage) and no external server.</p>
       <div class="grid">
         <article class="card"><h3>No wallet connection</h3><p>No bank account, wallet, or live balance access.</p></article>
         <article class="card"><h3>No transaction execution</h3><p>No signing, submitting, transferring, or broadcasting funds.</p></article>
@@ -68,7 +68,7 @@
   </main>
   <footer class="wrap footer">
     <span>© Flitzr · Finance Guardian</span>
-    <span>Prototype · Evaluation only · <a href="https://github.com/wadezigh96/Flitzr">Open-source project repository</a></span>
+    <span>Evaluation only · Never moves money · <a href="https://github.com/wadezigh96/Flitzr">Open-source project repository</a></span>
   </footer>
 </body>
 </html>
